@@ -14,10 +14,16 @@ Quand l'utilisateur dit « Lance un nouveau montage » (en général juste aprè
 
 ### 2. Analyse musicale & visuelle de l'inspiration
 - **Rythme & musique** : détecte les temps forts (beats), montées, drops, breaks et fins de mesures pour caler chaque coupe au millième de seconde sur la musique.
+- **Impacts pour les titres** : si un mot ou un titre doit apparaître en gros en rythme avec la musique, détecte les impacts précis (« boom », kicks, drops) de la piste audio avec Python/Librosa. Ils servent à la typographie cinétique de l'étape 5.
 - **Ralentis conditionnels** : vérifie si l'inspiration utilise des ralentis ou des speed ramps. Si oui, applique-les uniquement sur les rushs tournés en 60 fps minimum (fluidité parfaite). Sinon, reste à 100 % de vitesse normale.
 - **Style visuel & lumière** : identifie les transitions exactes (whip pan, zoom blur, flash lumineux, cut sec sur le beat), les effets lumineux (light leaks, glow, flou cinétique, grain cinéma) et le profil colorimétrique (contraste, hautes lumières, ombres, teintes).
 
 ### 3. Détection visage, cadrage & continuité (OpenCV)
+- **Découpe intensive des longs rushs — multi-cutting (règle stricte)** : les vidéos de `rushs/` sont longues (souvent plusieurs minutes). Ne jamais hésiter à les découper en nombreux segments courts et variés :
+  1. Analyse l'intégralité de chaque longue vidéo, du début à la fin, avec OpenCV.
+  2. Découpe chaque vidéo longue en 10 à 20 micro-plans distincts (de 1,5 à 4 secondes chacun), en capturant chaque changement d'angle, de mouvement caméra, de décor ou d'expression de visage.
+  3. Interdiction absolue de ne prendre qu'un seul extrait par fichier : exploite 100 % de la longueur de tous les fichiers pour avoir assez de matière et tenir facilement toute la durée demandée (30 s, 45 s, 1 min ou plus), sans temps mort ni répétition.
+  4. Rush trop court pour 10 micro-plans (moins de 15 s environ) : tires-en autant de segments distincts que sa durée le permet, sans jamais réutiliser les mêmes images.
 - **Cadrage visage (frontal, profil, incliné)** : détecte avec OpenCV le visage de l'utilisateur, même de côté ou de travers. Ajuste dynamiquement le recadrage (pan/crop) dans Remotion pour respecter la règle des tiers, laisser de l'espace devant le regard et ne jamais couper la tête ni coller le visage au bord.
 - **Variété des plans & anti-jump-cut** : alterne intelligemment les valeurs de plans (large, moyen, rapproché) sans jamais coller deux plans trop similaires à la suite. Élimine tout passage flou, surexposé ou tremblant.
 - **Mouvement & qualité** : ajoute un très léger mouvement progressif (micro-zoom 100 % à 105 %) sur les plans trop statiques, sans jamais dépasser 115 % de zoom, pour préserver la netteté 1080p.
@@ -29,11 +35,21 @@ Quand l'utilisateur dit « Lance un nouveau montage » (en général juste aprè
 
 ### 5. Montage Remotion (16:9 – 1920x1080 – 30 fps)
 - Code la composition Remotion en reproduisant fidèlement les transitions, les effets lumineux et les éventuels titres animés de l'inspiration.
+- **Texte uniquement au début (règle prioritaire)** : les vidéos sont cinématiques. Le seul texte autorisé est le grand mot d'ouverture (ex. « SYDNEY »). Ensuite, aucun mot jusqu'à la fin : pas de titre sur les plans, de compte à rebours, de vœux ni de mot de clôture, même si l'inspiration en contient, sauf demande explicite.
+- **Typographie cinétique & découpage syllabique sur le beat (règle stricte)** : lorsqu'un mot ou un titre (ex. « SYDNEY », « PARIS », « DUBAÏ », ou tout mot indiqué dans le prompt ou présent dans l'inspiration) doit apparaître en gros à l'écran en rythme avec la musique :
+  1. Pars des impacts rythmiques (« boom », kicks, drops) détectés avec Librosa à l'étape 2.
+  2. Découpe le mot en syllabes ou en blocs percutants (ex. « SYD » sur le 1er boom, puis « NEY » ou « SYDNEY » complet sur le 2e) et affiche chaque étape sur l'image exacte de chaque impact.
+  3. Anime proprement dans Remotion : apparition instantanée ou léger zoom-punch de 115 % à 100 % avec une courbe spring rapide, typographie épaisse, ombre portée ou contour net pour rester ultra-lisible.
+  4. Garde le texte parfaitement centré ou aligné selon la composition, sans jamais masquer le visage détecté par OpenCV.
 - Mets à jour Remotion Studio sur le port 3000.
 
 ### 6. Design sonore (SFX) & mixage intelligent
 - **Audio des rushs** : détecte s'il y a de la voix claire utile dans un rush. Si oui, baisse légèrement la musique dessous (ducking). S'il n'y a que du vent ou du bruit de moteur DJI, coupe la piste son du rush.
 - **Effets sonores** : ajoute des whooshes, impacts subtils et transitions sonores calés sur les mouvements rapides et les coupes, mixés proprement avec la musique à -14 LUFS sans saturation.
+- **Adaptation de durée & remix audio intelligent** :
+  1. Si la durée demandée (ex. 30 s) dépasse celle de l'inspiration (ex. 15 s), prolonge la musique de l'inspiration en coupant et en bouclant précisément sur les mesures (beats) avec Python/Librosa et FFmpeg, pour un raccord totalement invisible.
+  2. Applique des effets audio dynamiques selon le rythme de la vidéo : filtre étouffé (low-pass) juste avant un drop, montée de tension (riser), whooshes sur les transitions rapides, impacts de basse sur les gros titres rythmés et fondu progressif en fin de vidéo.
+  3. Si un fichier audio est déposé dans `musiques/`, utilise-le comme piste principale à la place du son de l'inspiration.
 
 ### 7. Contrôle qualité visuel & export pro
 - Génère 4 captures d'écran clés (dont le début, une transition lumineuse et les plans avec visage de côté/profil) et regarde-les pour vérifier que le cadrage, les ralentis éventuels et la colorimétrie sont irréprochables. Corrige le moindre défaut avant l'export.
