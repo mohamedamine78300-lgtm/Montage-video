@@ -5,3 +5,9 @@ node_modules/
 rushs/
 exports/
 inspirations/
+
+# Python et fichiers générés
+.venv/
+__pycache__/
+analyse/
+temp/

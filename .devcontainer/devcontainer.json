@@ -1,0 +1,9 @@
+{
+  "name": "Montage vidéo",
+  "image": "mcr.microsoft.com/devcontainers/universal:6-noble",
+  "postCreateCommand": "bash .devcontainer/installer.sh",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {"label": "Remotion Studio"}
+  }
+}
