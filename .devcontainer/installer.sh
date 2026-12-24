@@ -14,11 +14,22 @@ echo "→ Remotion"
 npm ci
 npx remotion browser ensure
 
-echo "→ Python (OpenCV, librosa, scenedetect)"
+echo "→ Python (OpenCV, librosa, scenedetect, onnxruntime)"
 [ -x .venv/bin/python ] || python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 
+echo "→ Claude Code"
+command -v claude >/dev/null || npm install -g @anthropic-ai/claude-code
+
 # Dossiers de médias : exclus de Git, donc absents d'un nouveau codespace.
-mkdir -p rushs inspirations exports analyse temp
+mkdir -p rushs inspirations musiques exports analyse temp
+
+echo "→ LUTs"
+.venv/bin/python outils/luts.py
+
+echo "→ Vérification"
+ffmpeg -version | head -1
+.venv/bin/python -c "import cv2, librosa, onnxruntime; print('OpenCV', cv2.__version__, '- librosa', librosa.__version__)"
+claude --version
 
 echo "✓ Outils prêts"

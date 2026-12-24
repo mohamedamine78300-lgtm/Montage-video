@@ -5,9 +5,13 @@ node_modules/
 rushs/
 exports/
 inspirations/
+musiques/
 
 # Python et fichiers générés
 .venv/
 __pycache__/
 analyse/
 temp/
+
+# LUTs tirées d'une inspiration : régénérables avec outils/analyser_style.py
+assets/luts/Sur_Mesure_*
