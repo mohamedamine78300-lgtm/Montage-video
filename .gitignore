@@ -1,0 +1,7 @@
+node_modules/
+.remotion/
+
+# Vidéos (trop lourdes pour Git)
+rushs/
+exports/
+inspirations/
