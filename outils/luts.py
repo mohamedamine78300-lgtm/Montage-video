@@ -4,7 +4,7 @@ Entrée attendue : image Rec.709 normale (ce que produisent DJI et iPhone hors D
 Le regard est construit en OKLab : courbe de tons, saturation, virage ombres/hautes lumières, teintes ciblées,
 puis compression de gamut (la chrominance baisse au lieu d'écrêter : pas de couleurs cassées).
 
-Usage : .venv/bin/python outils/luts.py              (génère les 5 LUTs et les contrôle)
+Usage : .venv/bin/python outils/luts.py              (génère les 6 LUTs et les contrôle)
         .venv/bin/python outils/luts.py --apercu video.mp4 [seconde]   (planche analyse/apercu_luts.jpg)
 """
 import argparse
@@ -72,6 +72,12 @@ def regard(rgb, r):
     # vibrance : renforce surtout les couleurs faibles, épargne la peau (teinte ~50-60°)
     peau = np.exp(-0.5 * (ecart_teinte(h, 55) / 22) ** 2)
     sat *= 1 + r.get("vibrance", 0) * np.exp(-((c / 0.12) ** 2)) * (1 - 0.7 * peau)
+    # couleurs vives (vêtements, néons, feux) : seules les couleurs déjà franches montent. La peau, moins saturée,
+    # reste sous le seuil, et la teinte chair est en plus exclue tant que la couleur n'est pas celle d'un textile
+    if r.get("vives"):
+        franc = lisse(0.08, 0.17, c) * (1 - 0.8 * peau * (1 - lisse(0.13, 0.19, c)))
+        for centre, largeur, s in r["vives"]:
+            sat *= 1 + (s - 1) * franc * np.exp(-0.5 * (ecart_teinte(h, centre) / largeur) ** 2)
     # saturation « soustractive » : comme en pellicule, les couleurs denses s'assombrissent
     L = L + dl - r.get("densite", 0) * c * lisse(0.15, 0.6, L)
 
@@ -137,6 +143,13 @@ RECETTES = {
         sat=0.86, densite=0.18, sat_ombres=0.3, sat_hautes=0.25,
         ombres=(225, 0.018), hautes=(75, 0.012),
         teintes=[(55, 22, 2, 1.18, 0.05), (115, 22, -10, 0.62, -0.1), (145, 28, -8, 0.42, -0.2), (255, 30, -14, 0.8, -0.1)]),
+    # look par défaut du studio : noirs propres, épaule douce (rien ne brûle), rouges et jaunes intenses, peau naturelle
+    "Vif_Cinema_HD": dict(
+        courbe=[(0, 0.012), (0.12, 0.095), (0.25, 0.225), (0.4, 0.4), (0.55, 0.575), (0.72, 0.75), (0.88, 0.89), (1, 0.98)],
+        sat=1.05, vibrance=0.3, densite=0.05, sat_ombres=0.2, sat_hautes=0.08,
+        ombres=(235, 0.005), hautes=(78, 0.006),
+        teintes=[(55, 18, 0, 0.98, 0.04), (140, 26, -3, 0.95, -0.03)],
+        vives=[(27, 18, 1.28), (100, 20, 1.28), (60, 14, 1.12), (255, 28, 1.18), (340, 24, 1.12)]),
     "Golden_Hour_Warm": dict(
         courbe=[(0, 0.09), (0.2, 0.2), (0.35, 0.345), (0.5, 0.515), (0.7, 0.735), (0.88, 0.905), (1, 0.985)],
         balance=(1.10, 1.0, 0.80), sat=1.07, densite=0.06, sat_hautes=0.1,

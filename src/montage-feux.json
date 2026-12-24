@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ouverture",
+    "rush": "copy_DA52",
+    "depart_s": 0.0,
+    "gamma": 1.12,
+    "debut": 0,
+    "fin": 83
+  },
+  {
+    "id": "autoroute",
+    "rush": "dji_fly_20251231_230840",
+    "depart_s": 1.0,
+    "gamma": 0.98,
+    "debut": 83,
+    "fin": 145
+  },
+  {
+    "id": "spectateur",
+    "rush": "dji_export_20260101_053209",
+    "depart_s": 1.6,
+    "gamma": 1.08,
+    "debut": 145,
+    "fin": 207
+  },
+  {
+    "id": "arche",
+    "rush": "dji_fly_20251231_231706",
+    "depart_s": 6.9,
+    "gamma": 0.88,
+    "debut": 207,
+    "fin": 263
+  },
+  {
+    "id": "opera",
+    "rush": "dji_fly_20251231_231620",
+    "depart_s": 6.0,
+    "gamma": 1.0,
+    "debut": 263,
+    "fin": 319
+  },
+  {
+    "id": "bouquet",
+    "rush": "dji_export_20260101_154706",
+    "depart_s": 0.0,
+    "gamma": 0.97,
+    "debut": 319,
+    "fin": 370
+  },
+  {
+    "id": "couple",
+    "rush": "dji_export_20260101_213823",
+    "depart_s": 0.0,
+    "gamma": 1.22,
+    "debut": 370,
+    "fin": 418
+  },
+  {
+    "id": "bleu",
+    "rush": "0c756568",
+    "depart_s": 1.6,
+    "gamma": 1.15,
+    "debut": 418,
+    "fin": 469
+  },
+  {
+    "id": "lasers",
+    "rush": "dji_fly_20251231_231706",
+    "depart_s": 3.7,
+    "gamma": 1.02,
+    "debut": 469,
+    "fin": 517
+  },
+  {
+    "id": "foule",
+    "rush": "dji_export_20260101_213823",
+    "depart_s": 4.4,
+    "gamma": 0.97,
+    "debut": 517,
+    "fin": 564
+  },
+  {
+    "id": "final",
+    "rush": "dji_fly_20250101_000938",
+    "depart_s": 15.9,
+    "gamma": 1.12,
+    "debut": 564,
+    "fin": 618
+  }
+]

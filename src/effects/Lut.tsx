@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react';
 import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 import {creerEffet} from './effet';
 
-export type NomLut = 'Kodak_2383_Cinema' | 'Teal_Orange_Blockbuster' | 'Clean_Vlog_Natural' | 'Moody_Dark_Travel' | 'Golden_Hour_Warm';
+export type NomLut = 'Kodak_2383_Cinema' | 'Teal_Orange_Blockbuster' | 'Clean_Vlog_Natural' | 'Moody_Dark_Travel' | 'Golden_Hour_Warm' | 'Vif_Cinema_HD';
 export type TableLut = {nom: string; taille: number; valeurs: Float32Array};
 
 const cache = new Map<string, Promise<TableLut>>();

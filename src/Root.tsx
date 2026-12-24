@@ -2,6 +2,7 @@ import {Composition} from 'remotion';
 import {DemoStudio, type DemoStudioProps} from './DemoStudio';
 import {DUREE_MONTAGE, Montage} from './Montage';
 import {DUREE_COULEUR, MontageCouleur} from './MontageCouleur';
+import {DUREE_FEUX, MontageFeux} from './MontageFeux';
 import {DUREE_NOUVEL_AN, MontageNouvelAn} from './MontageNouvelAn';
 import {DUREE_VOYAGE, MontageVoyage} from './MontageVoyage';
 import {Titre, type TitreProps} from './Titre';
@@ -34,6 +35,7 @@ const demo: DemoStudioProps = {
 export const Root = () => (
   <>
     <Composition id="DemoStudio" component={DemoStudio} width={1920} height={1080} fps={30} durationInFrames={90} defaultProps={demo} />
+    <Composition id="MontageFeux" component={MontageFeux} width={1920} height={1080} fps={30} durationInFrames={DUREE_FEUX} defaultProps={{syllabes: ['SYD', 'NEY'], son: true}} />
     <Composition id="MontageNouvelAn" component={MontageNouvelAn} width={1920} height={1080} fps={30} durationInFrames={DUREE_NOUVEL_AN} defaultProps={{syllabes: ['SYD', 'NEY'], son: true}} />
     <Composition
       id="MontageVoyage"

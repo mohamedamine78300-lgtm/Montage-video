@@ -1,4 +1,4 @@
-"""Analyse l'inspiration : genre, LUT la plus proche parmi les 5 (ou sur mesure) et dosage des effets.
+"""Analyse l'inspiration : genre, LUT la plus proche parmi celles du pack (ou sur mesure) et dosage des effets.
 
 Usage : .venv/bin/python outils/analyser_style.py inspirations/x.mp4 [--rushs rushs/*.mov] [--genre vlog|epique|travel|rythme]
 Produit analyse/style.json, analyse/style.jpg (rush brut / LUT retenue / inspiration) et, si aucune LUT ne convient, assets/luts/Sur_Mesure_<nom>.cube
@@ -16,7 +16,7 @@ import luts
 from analyser import rythme
 
 RACINE = Path(__file__).resolve().parent.parent
-SEUIL_SUR_MESURE = 1.0  # au-delà, le look est trop éloigné des 5 LUTs
+SEUIL_SUR_MESURE = 1.0  # au-delà, le look est trop éloigné des LUTs du pack
 
 # doses par genre : props des composants de src/effects
 DOSES = {

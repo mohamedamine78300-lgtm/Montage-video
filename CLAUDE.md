@@ -6,6 +6,17 @@ Réponds en français.
 
 Quand l'utilisateur dit « Lance un nouveau montage » (en général juste après `/clear`), applique les 7 étapes ci-dessous à la lettre, dans l'ordre.
 
+## Standard image par défaut (tous les montages)
+
+Couleurs vives, image ultra-nette, export 4K. S'applique sauf demande contraire explicite, et passe avant le look terne ou sombre d'une inspiration : on reprend son ambiance (teintes, lumière), jamais sa désaturation ni sa mollesse.
+
+1. **Couleur** : LUT `Vif_Cinema_HD` (`outils/luts.py`). Noirs propres, hautes lumières douces et non brûlées, saturation sélective des couleurs franches (rouge, jaune, orange, bleu : vêtements, néons, feux), peau naturelle. Une autre LUT seulement si l'utilisateur la demande.
+2. **Exposition** : règle `--gamma` plan par plan (0,88 à 1,25) avant la LUT. Baisse-le si des blancs brûlent.
+3. **Netteté** : `outils/etalonner.py` débruite légèrement, étalonne en 16 bits, puis accentue (`cas` 0,45 + `unsharp` 0,45 sur la luminance). Contrôle à 100 % : ni halo clair autour des contours, ni bruit accentué dans les ciels. Sinon, baisse `--nettete`.
+4. **Source** : extrais toujours les plans du montage depuis `rushs/` en définition native avec `outils/etalonner.py`, dans `temp/<montage>4k/`, un seul plan à la fois (mémoire). Les copies 1080p de `temp/rushs/` ne servent qu'à l'analyse. La LUT est déjà dans le plan : ne remets pas `lutCinema` dans Remotion.
+5. **Halo léger** : `opticalHalation` à 0,25 / 0,08 au plus en continu (seuil 0,9) ; au-delà, il voile l'image et mange le piqué.
+6. **Export** : `outils/exporter.sh` sort en 4K (3840x2160, ou 2160x3840 pour une composition verticale), CRF 16, preset `slow`. La composition reste codée en 1920x1080 (ou 1080x1920), le script la rend à l'échelle 2.
+
 ## Protocole
 
 ### 1. Nettoyage & audit technique
@@ -16,7 +27,7 @@ Quand l'utilisateur dit « Lance un nouveau montage » (en général juste aprè
 - **Rythme & musique** : détecte les temps forts (beats), montées, drops, breaks et fins de mesures pour caler chaque coupe au millième de seconde sur la musique.
 - **Impacts pour les titres** : si un mot ou un titre doit apparaître en gros en rythme avec la musique, détecte les impacts précis (« boom », kicks, drops) de la piste audio avec Python/Librosa. Ils servent à la typographie cinétique de l'étape 5.
 - **Ralentis conditionnels** : vérifie si l'inspiration utilise des ralentis ou des speed ramps. Si oui, applique-les uniquement sur les rushs tournés en 60 fps minimum (fluidité parfaite). Sinon, reste à 100 % de vitesse normale.
-- **LUT et genre (automatique)** : lance `.venv/bin/python outils/analyser_style.py inspirations/<fichier>`. Il écrit `analyse/style.json` : le genre (`vlog`, `travel`, `epique`, `rythme`), la LUT la plus proche parmi les 5, ou une LUT sur mesure si aucune ne convient, et les doses d'effets. Regarde `analyse/style.jpg` (rush / rush étalonné / inspiration) avant de valider ; corrige avec `--genre` ou une autre LUT si l'œil n'est pas d'accord avec la mesure.
+- **LUT et genre (automatique)** : lance `.venv/bin/python outils/analyser_style.py inspirations/<fichier>`. Il écrit `analyse/style.json` : le genre (`vlog`, `travel`, `epique`, `rythme`), la LUT la plus proche parmi celles du pack, ou une LUT sur mesure si aucune ne convient, et les doses d'effets. Le genre et les doses servent, mais la LUT du montage reste `Vif_Cinema_HD` (voir le standard image). Regarde `analyse/style.jpg` (rush / rush étalonné / inspiration) avant de valider ; corrige avec `--genre` ou une autre LUT si l'œil n'est pas d'accord avec la mesure.
 - **Style visuel & lumière** : identifie les transitions exactes (whip pan, zoom blur, flash lumineux, cut sec sur le beat), les effets lumineux (light leaks, glow, flou cinétique, grain cinéma) et le profil colorimétrique (contraste, hautes lumières, ombres, teintes).
 
 ### 3. Détection visage, cadrage & continuité (OpenCV)
@@ -28,17 +39,17 @@ Quand l'utilisateur dit « Lance un nouveau montage » (en général juste aprè
 - **Cadrage visage (frontal, profil, incliné)** : détecte avec OpenCV le visage de l'utilisateur, même de côté ou de travers. Ajuste dynamiquement le recadrage (pan/crop) dans Remotion pour respecter la règle des tiers, laisser de l'espace devant le regard et ne jamais couper la tête ni coller le visage au bord.
 - **Outil de cadrage** : `outils/cadrage.py` (YuNet : face, profil, tête inclinée jusqu'à 90°) produit une trajectoire lissée sans à-coups pour `<CadrageVisage>` et la position des visages pour `<CinematicTypography>`. Regarde toujours l'aperçu `.jpg` : si l'utilisateur est de dos, l'outil peut suivre un passant. Dans ce cas, utilise `--zone`, ou pas de suivi du tout.
 - **Variété des plans & anti-jump-cut** : alterne intelligemment les valeurs de plans (large, moyen, rapproché) sans jamais coller deux plans trop similaires à la suite. Élimine tout passage flou, surexposé ou tremblant.
-- **Mouvement & qualité** : ajoute un très léger mouvement progressif (micro-zoom 100 % à 105 %) sur les plans trop statiques, sans jamais dépasser 115 % de zoom, pour préserver la netteté 1080p.
+- **Mouvement & qualité** : ajoute un très léger mouvement progressif (micro-zoom 100 % à 105 %) sur les plans trop statiques, sans jamais dépasser 115 % de zoom, pour préserver la netteté.
 - **Ralentis** : uniquement si l'inspiration ou l'émotion du plan le justifie, et uniquement sur un rush à 60 i/s ou plus, avec `outils/ralenti.py` (il refuse les autres). Il garde les vraies images tant qu'elles suffisent (60 i/s à 50 %) et n'emploie le flux optique `minterpolate` qu'en dessous. Regarde le résultat : le flux optique peut déformer les mains, les roues et les feux d'artifice.
-- **Étalonnage harmonisé** : corrige d'abord l'exposition de chaque plan, puis applique la même LUT à tous (dose `force_lut` de `style.json`). Ravive les couleurs DJI pour matcher exactement l'ambiance colorimétrique de l'inspiration entre tous les plans.
+- **Étalonnage harmonisé** : corrige d'abord l'exposition de chaque plan, puis applique la même LUT à tous avec `outils/etalonner.py` (standard image ci-dessus). Les plans doivent être raccord entre eux et vifs.
 
 ### 4. Structure narrative (accroche & finition)
 - Démarre par un plan fort et dynamique dès les 2 premières secondes (hook).
 - Construis une progression fluide jusqu'à un plan de clôture propre, avec un fondu audio progressif en fin de vidéo (jamais de coupure sonore brutale).
 
-### 5. Montage Remotion (16:9 – 1920x1080 – 30 fps)
+### 5. Montage Remotion (16:9 – composition 1920x1080 exportée en 4K – 30 fps)
 - Code la composition Remotion en reproduisant fidèlement les transitions, les effets lumineux et les éventuels titres animés de l'inspiration.
-- **Effets (`src/effects/`)** : dose-les avec `analyse/style.json`. `src/DemoStudio.tsx` montre la chaîne complète, dans l'ordre : `prismSpeedBlur` → `anamorphicLensFlare` → `opticalHalation` → `lutCinema`, à passer à `<CinemaVideo effects>`.
+- **Effets (`src/effects/`)** : dose-les avec `analyse/style.json`. `src/MontageFeux.tsx` est le modèle à suivre : `prismSpeedBlur` → `anamorphicLensFlare` → `opticalHalation`, à passer à `<CinemaVideo effects>`, sur des plans déjà étalonnés. Le standard image prime sur les colonnes LUT et Halation / Glow du tableau.
 
   | Genre | LUT force | Halation / Glow | Flare | Prisme | Caméra portée |
   |---|---|---|---|---|---|
@@ -67,15 +78,15 @@ Quand l'utilisateur dit « Lance un nouveau montage » (en général juste aprè
 
 ### 7. Contrôle qualité visuel & export pro
 - Génère 4 captures d'écran clés (dont le début, une transition lumineuse et les plans avec visage de côté/profil) et regarde-les pour vérifier que le cadrage, les ralentis éventuels et la colorimétrie sont irréprochables. Corrige le moindre défaut avant l'export.
-- Exporte en qualité Master (1920x1080, H.264, CRF 15, profil couleur bt709) avec `bash outils/exporter.sh <Composition> <nom> <seconde_miniature>`. Le script choisit un nom unique sans rien écraser, extrait la miniature `.jpg` au meilleur moment et vérifie la conformité du fichier.
+- Exporte en qualité Master (4K, H.264, CRF 16, preset slow, profil couleur bt709) avec `bash outils/exporter.sh <Composition> <nom> <seconde_miniature>`. Le script choisit un nom unique sans rien écraser, extrait la miniature `.jpg` au meilleur moment et vérifie la conformité du fichier. Il rend par tronçons de 100 images, une image à la fois (à deux, la mémoire sature en 4K sur 8 Go), et recommence seul un tronçon qui échoue. Sur 2 cœurs, compte environ 5 à 6 s par image.
 
 ## Repères techniques du projet
 
 - `outils/preparer.sh` : convertit `rushs/` en 1080p H.264 dans `temp/rushs/`. **Attention** : il force 30 fps. Pour un plan au ralenti, refais une conversion qui garde la fréquence native (60/120 fps), sinon le ralenti saccade.
 - `outils/analyser.py` : plans, rythme et planche contact d'une vidéo, dans `analyse/`. À lancer avec `.venv/bin/python`.
-- `assets/luts/` : 5 LUTs `.cube` 33x33x33 (`Kodak_2383_Cinema`, `Teal_Orange_Blockbuster`, `Clean_Vlog_Natural`, `Moody_Dark_Travel`, `Golden_Hour_Warm`), générées par `outils/luts.py`, qui les copie aussi dans `temp/luts/` pour Remotion. `outils/luts.py --apercu video.mp4 2` les compare sur une image. Elles attendent du Rec.709 : un rush en D-Log M ou HLG doit d'abord être converti.
+- `assets/luts/` : 6 LUTs `.cube` 33x33x33 (`Vif_Cinema_HD` par défaut, `Kodak_2383_Cinema`, `Teal_Orange_Blockbuster`, `Clean_Vlog_Natural`, `Moody_Dark_Travel`, `Golden_Hour_Warm`), générées par `outils/luts.py`, qui les copie aussi dans `temp/luts/` pour Remotion. `outils/luts.py --apercu video.mp4 2` les compare sur une image. Elles attendent du Rec.709 : un rush en D-Log M ou HLG doit d'abord être converti.
 - `assets/modeles/` : détecteurs de visage (YuNet) et de voix (Silero VAD).
-- Rendu : toujours `--gl=swangle` (les effets sont en WebGL2). Teste sur des images fixes ou à `--scale=0.5` avant l'export complet, qui est long avec tous les effets.
+- Rendu : toujours `--gl=swangle` (les effets sont en WebGL2). Teste sur des images fixes ou à `--scale=0.5` avant l'export complet : en 4K avec tous les effets, il est très long. Lance-le en arrière-plan et mesure le temps sur 10 à 20 images (`--frames`) avant de l'annoncer.
 - `outils/selection*.py` : choix des rushs et transfert de couleurs. Les plans et numéros de rushs y sont écrits en dur pour les montages précédents : à adapter à chaque nouveau montage.
 - À 30 fps, une image dure 33,3 ms : calcule les beats en millisecondes, puis place chaque coupe sur l'image la plus proche. Les SFX peuvent être calés plus finement dans le mixage audio.
 - `remotion.config.ts` utilise `temp/` comme dossier public et active `setOverwriteOutput(true)` : vérifie que le nom de sortie n'existe pas dans `exports/` avant chaque rendu.
