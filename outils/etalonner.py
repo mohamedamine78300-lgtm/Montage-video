@@ -1,6 +1,6 @@
-"""Étalonnage et piqué du studio, appliqués par FFmpeg sur la définition native du rush (4K si le rush est en 4K).
+"""Étalonnage et piqué du studio, appliqués par FFmpeg sur le rush d'origine, ramené à 1440 px pour l'export 1080p.
 
-Usage : .venv/bin/python outils/etalonner.py rushs/x.mov temp/<montage>/plan.mp4 --depart 4.4 --images 48 [--gamma 1.1] [--lut Vif_Cinema_HD] [--nettete 1]
+Usage : .venv/bin/python outils/etalonner.py rushs/x.mov temp/<montage>/plan.mp4 --depart 4.4 --images 48 [--gamma 1.1] [--lut Vif_Cinema_HD] [--nettete 1] [--hauteur 1440]
 Chaîne : débruitage léger -> exposition (gamma) -> LUT en 16 bits -> netteté (cas + unsharp sur la luminance).
 La LUT est alors DANS le plan : ne pas remettre lutCinema dans Remotion.
 """
@@ -10,11 +10,12 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 LUT = "Vif_Cinema_HD"
+HAUTEUR = 1440  # petit côté maximal : marge de recadrage pour un export 1080p (0 = définition native)
 
 
-def chaine(gamma=1.0, lut=LUT, nettete=1.0, hauteur=0):
+def chaine(gamma=1.0, lut=LUT, nettete=1.0, hauteur=HAUTEUR):
     f = ["fps=30", "crop=iw-32:ih-18",  # liseré clair au bord de certains rushs DJI
-         *([f"scale=-2:'min(ih,{hauteur})':flags=lanczos"] if hauteur else []),  # export 1080p : inutile de traiter toute la 4K
+         *([f"scale='if(gt(iw,ih),-2,min(iw,{hauteur}))':'if(gt(iw,ih),min(ih,{hauteur}),-2)':flags=lanczos"] if hauteur else []),  # petit côté, rush horizontal ou vertical
          "format=yuv444p10le", "hqdn3d=1.5:1.2:4:4"]  # débruiter avant : sinon la netteté accentue le bruit
     if gamma != 1:
         f.append(f"eq=gamma={gamma}")
@@ -25,7 +26,7 @@ def chaine(gamma=1.0, lut=LUT, nettete=1.0, hauteur=0):
     return ",".join(f + ["scale=out_color_matrix=bt709:out_range=tv", "format=yuv420p"])
 
 
-def extraire(src, sortie, depart, images, gamma=1.0, lut=LUT, nettete=1.0, hauteur=0):
+def extraire(src, sortie, depart, images, gamma=1.0, lut=LUT, nettete=1.0, hauteur=HAUTEUR):
     Path(sortie).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-y", "-threads", "2", "-filter_threads", "2", "-ss", str(depart), "-i", str(Path(src).resolve()), "-map", "0:v:0",
                     "-vf", chaine(gamma, lut, nettete, hauteur), "-frames:v", str(images), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-x264-params", "rc-lookahead=8",
@@ -42,6 +43,6 @@ if __name__ == "__main__":
     ap.add_argument("--gamma", type=float, default=1)
     ap.add_argument("--lut", default=LUT)
     ap.add_argument("--nettete", type=float, default=1, help="0 = aucune, 1 = standard")
-    ap.add_argument("--hauteur", type=int, default=0, help="hauteur maximale (0 = définition native ; 1440 suffit pour un export 1080p)")
+    ap.add_argument("--hauteur", type=int, default=HAUTEUR, help="petit côté maximal en pixels (0 = définition native, pour un export 4K)")
     a = ap.parse_args()
     extraire(a.rush, a.sortie, a.depart, a.images, a.gamma, a.lut, a.nettete, a.hauteur)

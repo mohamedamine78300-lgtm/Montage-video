@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Export Master 4K : 3840x2160 (ou 2160x3840 si la composition est verticale), H.264 CRF 16 preset slow, bt709, nom unique, miniature et contrôle final.
-# HD=1 devant la commande : export 1920x1080 (ou 1080x1920), bien plus rapide.
+# Export Master 1080p : 1920x1080 (ou 1080x1920 si la composition est verticale), H.264 CRF 16 preset slow, bt709, nom unique, miniature et contrôle final.
+# UHD=1 devant la commande : export 4K (3840x2160 ou 2160x3840), bien plus long et plus lourd.
 # CONCURRENCE=2 : deux images à la fois, à réserver au 1080p.
 # Usage : bash outils/exporter.sh <Composition> <nom> [seconde_miniature] [options remotion...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 comp="${1:?composition}"; nom="${2:?nom}"; vignette="${3:-1}"; shift $(( $# < 3 ? $# : 3 ))
-if [ "${HD:-0}" = 1 ]; then echelle=1; grand=1920; petit=1080; else echelle=2; grand=3840; petit=2160; fi
+if [ "${UHD:-0}" = 1 ]; then echelle=2; grand=3840; petit=2160; else echelle=1; grand=1920; petit=1080; fi
 mkdir -p exports
 base="exports/${nom}"; i=2
 while [ -e "$base.mp4" ] || [ -e "$base.jpg" ]; do base="exports/${nom}_v$i"; i=$((i + 1)); done
@@ -25,7 +25,7 @@ for ((de = 0; de < total; de += pas)); do
   # nom définitif donné seulement à un tronçon complet : un fichier présent est donc réutilisable
   for essai in 1 2 3; do
     [ -e "$t" ] && break
-    # une seule image 4K à la fois : à deux, Chrome manque de mémoire sous 16 Go
+    # une seule image à la fois par défaut : à deux en 4K, Chrome manque de mémoire sous 16 Go
     npx remotion render "$d/site" "$comp" "$d/encours.mp4" --frames="$de-$a" --muted --concurrency=${CONCURRENCE:-1} --codec=h264 --scale=$echelle --crf=5 --x264-preset=ultrafast \
       --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=98 --gl=swangle --log=error "$@" 2> "$d/erreurs.txt" && mv "$d/encours.mp4" "$t" && break
     grep -m1 Error "$d/erreurs.txt" | cut -c1-200 >&2 || true

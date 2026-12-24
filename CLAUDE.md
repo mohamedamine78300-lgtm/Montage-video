@@ -8,14 +8,14 @@ Quand l'utilisateur dit « Lance un nouveau montage » (en général juste aprè
 
 ## Standard image par défaut (tous les montages)
 
-Couleurs vives, image ultra-nette, export 4K. S'applique sauf demande contraire explicite, et passe avant le look terne ou sombre d'une inspiration : on reprend son ambiance (teintes, lumière), jamais sa désaturation ni sa mollesse.
+Couleurs vives, image ultra-nette, export 1080p (la 4K uniquement si l'utilisateur la demande). S'applique sauf demande contraire explicite, et passe avant le look terne ou sombre d'une inspiration : on reprend son ambiance (teintes, lumière), jamais sa désaturation ni sa mollesse.
 
 1. **Couleur** : LUT `Vif_Cinema_HD` (`outils/luts.py`). Noirs propres, hautes lumières douces et non brûlées, saturation sélective des couleurs franches (rouge, jaune, orange, bleu : vêtements, néons, feux), peau naturelle. Une autre LUT seulement si l'utilisateur la demande.
 2. **Exposition** : règle `--gamma` plan par plan (0,88 à 1,25) avant la LUT. Baisse-le si des blancs brûlent.
 3. **Netteté** : `outils/etalonner.py` débruite légèrement, étalonne en 16 bits, puis accentue (`cas` 0,45 + `unsharp` 0,45 sur la luminance). Contrôle à 100 % : ni halo clair autour des contours, ni bruit accentué dans les ciels. Sinon, baisse `--nettete`.
-4. **Source** : extrais toujours les plans du montage depuis `rushs/` en définition native avec `outils/etalonner.py`, dans `temp/<montage>4k/`, un seul plan à la fois (mémoire). Les copies 1080p de `temp/rushs/` ne servent qu'à l'analyse. La LUT est déjà dans le plan : ne remets pas `lutCinema` dans Remotion.
+4. **Source** : extrais toujours les plans du montage depuis les originaux de `rushs/` avec `outils/etalonner.py`, dans `temp/<montage>_plans/`, un seul plan à la fois (mémoire). Il les ramène à 1440 px de petit côté, ce qui laisse la marge du recadrage en 1080p ; ajoute `--hauteur 0` (définition native) pour un export 4K ou pour recadrer un rush horizontal en vertical. Les copies 1080p de `temp/rushs/` ne servent qu'à l'analyse. La LUT est déjà dans le plan : ne remets pas `lutCinema` dans Remotion.
 5. **Halo léger** : `opticalHalation` à 0,25 / 0,08 au plus en continu (seuil 0,9) ; au-delà, il voile l'image et mange le piqué.
-6. **Export** : `outils/exporter.sh` sort en 4K (3840x2160, ou 2160x3840 pour une composition verticale), CRF 16, preset `slow`. La composition reste codée en 1920x1080 (ou 1080x1920), le script la rend à l'échelle 2.
+6. **Export** : `outils/exporter.sh` sort en 1080p (1920x1080, ou 1080x1920 pour une composition verticale), CRF 16, preset `slow`. Seulement si l'utilisateur demande la 4K : `UHD=1` devant la commande, la même composition est alors rendue à l'échelle 2.
 
 ## Protocole
 
@@ -47,7 +47,7 @@ Couleurs vives, image ultra-nette, export 4K. S'applique sauf demande contraire 
 - Démarre par un plan fort et dynamique dès les 2 premières secondes (hook).
 - Construis une progression fluide jusqu'à un plan de clôture propre, avec un fondu audio progressif en fin de vidéo (jamais de coupure sonore brutale).
 
-### 5. Montage Remotion (16:9 – composition 1920x1080 exportée en 4K – 30 fps)
+### 5. Montage Remotion (16:9 – composition et export 1920x1080 – 30 fps)
 - Code la composition Remotion en reproduisant fidèlement les transitions, les effets lumineux et les éventuels titres animés de l'inspiration.
 - **Effets (`src/effects/`)** : dose-les avec `analyse/style.json`. `src/MontageFeux.tsx` est le modèle à suivre : `prismSpeedBlur` → `anamorphicLensFlare` → `opticalHalation`, à passer à `<CinemaVideo effects>`, sur des plans déjà étalonnés. Le standard image prime sur les colonnes LUT et Halation / Glow du tableau.
 
@@ -78,7 +78,7 @@ Couleurs vives, image ultra-nette, export 4K. S'applique sauf demande contraire 
 
 ### 7. Contrôle qualité visuel & export pro
 - Génère 4 captures d'écran clés (dont le début, une transition lumineuse et les plans avec visage de côté/profil) et regarde-les pour vérifier que le cadrage, les ralentis éventuels et la colorimétrie sont irréprochables. Corrige le moindre défaut avant l'export.
-- Exporte en qualité Master (4K, H.264, CRF 16, preset slow, profil couleur bt709) avec `bash outils/exporter.sh <Composition> <nom> <seconde_miniature>`. Le script choisit un nom unique sans rien écraser, extrait la miniature `.jpg` au meilleur moment et vérifie la conformité du fichier. Il rend par tronçons de 60 images quasi sans perte, puis encode en `slow` une fois Chrome fermé (les deux ensemble saturent 8 Go en 4K). Un tronçon qui échoue est recommencé ; après trois échecs, relance avec `REPRISE=<dossier affiché>` pour garder ce qui est fait. Mesuré sur 2 cœurs : environ 4,5 s par image pour le rendu et 1,5 s pour l'encodage, soit 1 h pour 20 s de vidéo. Ferme Remotion Studio pendant l'export.
+- Exporte en qualité Master (1080p, H.264, CRF 16, preset slow, profil couleur bt709) avec `bash outils/exporter.sh <Composition> <nom> <seconde_miniature>`. Le script choisit un nom unique sans rien écraser, extrait la miniature `.jpg` au meilleur moment et vérifie la conformité du fichier. Il rend par tronçons de 60 images quasi sans perte, puis encode en `slow` une fois Chrome fermé (les deux ensemble saturent 8 Go en 4K). Un tronçon qui échoue est recommencé ; après trois échecs, relance avec `REPRISE=<dossier affiché>` pour garder ce qui est fait. Mesuré en 4K sur 2 cœurs : environ 4,5 s par image pour le rendu et 1,5 s pour l'encodage, soit 1 h pour 20 s de vidéo ; le 1080p est plus rapide, mesure-le avant d'annoncer une durée. Ferme Remotion Studio pendant l'export.
 
 ## Repères techniques du projet
 
@@ -86,7 +86,7 @@ Couleurs vives, image ultra-nette, export 4K. S'applique sauf demande contraire 
 - `outils/analyser.py` : plans, rythme et planche contact d'une vidéo, dans `analyse/`. À lancer avec `.venv/bin/python`.
 - `assets/luts/` : 6 LUTs `.cube` 33x33x33 (`Vif_Cinema_HD` par défaut, `Kodak_2383_Cinema`, `Teal_Orange_Blockbuster`, `Clean_Vlog_Natural`, `Moody_Dark_Travel`, `Golden_Hour_Warm`), générées par `outils/luts.py`, qui les copie aussi dans `temp/luts/` pour Remotion. `outils/luts.py --apercu video.mp4 2` les compare sur une image. Elles attendent du Rec.709 : un rush en D-Log M ou HLG doit d'abord être converti.
 - `assets/modeles/` : détecteurs de visage (YuNet) et de voix (Silero VAD).
-- Rendu : toujours `--gl=swangle` (les effets sont en WebGL2). Teste sur des images fixes ou à `--scale=0.5` avant l'export complet : en 4K avec tous les effets, il est très long. Lance-le en arrière-plan et mesure le temps sur 10 à 20 images (`--frames`) avant de l'annoncer.
+- Rendu : toujours `--gl=swangle` (les effets sont en WebGL2). Teste sur des images fixes ou à `--scale=0.5` avant l'export complet : avec tous les effets, il est long. Lance-le en arrière-plan et mesure le temps sur 10 à 20 images (`--frames`) avant de l'annoncer.
 - `outils/selection*.py` : choix des rushs et transfert de couleurs. Les plans et numéros de rushs y sont écrits en dur pour les montages précédents : à adapter à chaque nouveau montage.
 - À 30 fps, une image dure 33,3 ms : calcule les beats en millisecondes, puis place chaque coupe sur l'image la plus proche. Les SFX peuvent être calés plus finement dans le mixage audio.
 - `remotion.config.ts` utilise `temp/` comme dossier public et active `setOverwriteOutput(true)` : vérifie que le nom de sortie n'existe pas dans `exports/` avant chaque rendu.

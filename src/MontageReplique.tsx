@@ -8,6 +8,12 @@ export const DUREE_REPLIQUE = 682;
 const FIN_ACTION = 489;
 const FINAL = 585;
 
+/** Version courte (outils/selection_courte.py) : 16 temps de musique et la fin silencieuse sont retirés. */
+export const DUREE_COURTE = 408;
+const COURTE = {raccord: 289, saut: 177, action: 312, reprise: 336};
+/** Image de la référence correspondant à une image de la version courte. */
+const versReference = (n: number) => (n < COURTE.raccord ? n : n < COURTE.reprise ? n + COURTE.saut : n - COURTE.reprise + FINAL);
+
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 /** Images où la référence montre la fenêtre de projecteur super 8 (bornes incluses). */
@@ -116,15 +122,17 @@ const Fenetre = ({frame}: {frame: number}) => {
 };
 
 /** Le carton à logo de la référence devient un médaillon tiré des rushs : même taille, mêmes images-clés, aucun texte. */
-const Medaillon = () => {
-  const f = useCurrentFrame() + FIN_ACTION;
+const Medaillon = ({courte}: {courte: boolean}) => {
+  const n = useCurrentFrame();
+  const f = courte ? versReference(n + COURTE.action) : n + FIN_ACTION;
+  const fin = courte ? versReference(DUREE_COURTE) : DUREE_REPLIQUE;
   // la fin de la référence défile à 30 i/s : ses images-clés sont converties en secondes
   const s = ((f - FINAL) / FPS_REPLIQUE) * 30;
   const final = f >= FINAL;
   const taille = final ? interpolate(s, [0, 4, 7, 9, 12], [268, 288, 300, 252, 272], clamp) : 236;
   const couleur = final ? interpolate(s, [10, 24, 76, 87], [0, 1, 1, 0], clamp) : 0;
   return (
-    <AbsoluteFill style={{backgroundColor: interpolateColors(final ? 1 : 0, [0, 1], ['#141217', '#040405']), alignItems: 'center', justifyContent: 'center', opacity: interpolate(f, [DUREE_REPLIQUE - 14, DUREE_REPLIQUE - 1], [1, 0], clamp)}}>
+    <AbsoluteFill style={{backgroundColor: interpolateColors(final ? 1 : 0, [0, 1], ['#141217', '#040405']), alignItems: 'center', justifyContent: 'center', opacity: interpolate(f, [fin - 14, fin - 1], [1, 0], clamp)}}>
       <div style={{width: taille, height: taille, borderRadius: '50%', overflow: 'hidden', boxShadow: `0 0 0 5px #0a090b, 0 0 0 ${final ? 11 : 9}px #f4f2f5`}}>
         <div style={{width: '100%', height: '100%', filter: `grayscale(${1 - couleur}) contrast(${1.15 + 0.1 * couleur}) brightness(1.25) saturate(${1 + 0.35 * couleur})`}}>
           <CinemaVideo source="replique4k/medaillon.mp4" effects={[]} />
@@ -134,23 +142,25 @@ const Medaillon = () => {
   );
 };
 
-export const MontageReplique = ({son}: {son: boolean}) => {
-  const frame = useCurrentFrame();
+export const MontageReplique = ({son, courte = false}: {son: boolean; courte?: boolean}) => {
+  const n = useCurrentFrame();
+  const frame = courte ? versReference(n) : n;
+  const action = courte ? COURTE.action : FIN_ACTION;
   const flash = FLASHS[frame];
   const reflet = REFLETS[frame];
   return (
     <AbsoluteFill style={{backgroundColor: '#141217'}}>
-      <Sequence name="plans" durationInFrames={FIN_ACTION}>
-        <CinemaVideo source="replique4k/plaque.mp4" effects={[]} />
+      <Sequence name="plans" durationInFrames={action}>
+        <CinemaVideo source={courte ? 'courte/plaque.mp4' : 'replique4k/plaque.mp4'} effects={[]} />
       </Sequence>
       {BRULURES[frame] ? <Brulure sens={BRULURES[frame]} graine={frame} /> : null}
       {flash ? <LumiereFlash flash={flash} /> : null}
       {reflet ? <Reflet force={reflet[0]} x={reflet[1]} y={reflet[2]} /> : null}
       {FENETRES.some(([a, b]) => frame >= a && frame <= b) ? <Fenetre frame={frame} /> : null}
-      <Sequence name="médaillon" from={FIN_ACTION} premountFor={24}>
-        <Medaillon />
+      <Sequence name="médaillon" from={action} premountFor={24}>
+        <Medaillon courte={courte} />
       </Sequence>
-      {son ? <Audio src={staticFile('mix_replique.wav')} /> : null}
+      {son ? <Audio src={staticFile(courte ? 'mix_courte.wav' : 'mix_replique.wav')} /> : null}
     </AbsoluteFill>
   );
 };
