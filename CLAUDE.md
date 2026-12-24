@@ -78,7 +78,7 @@ Couleurs vives, image ultra-nette, export 4K. S'applique sauf demande contraire 
 
 ### 7. Contrôle qualité visuel & export pro
 - Génère 4 captures d'écran clés (dont le début, une transition lumineuse et les plans avec visage de côté/profil) et regarde-les pour vérifier que le cadrage, les ralentis éventuels et la colorimétrie sont irréprochables. Corrige le moindre défaut avant l'export.
-- Exporte en qualité Master (4K, H.264, CRF 16, preset slow, profil couleur bt709) avec `bash outils/exporter.sh <Composition> <nom> <seconde_miniature>`. Le script choisit un nom unique sans rien écraser, extrait la miniature `.jpg` au meilleur moment et vérifie la conformité du fichier. Il rend par tronçons de 100 images, une image à la fois (à deux, la mémoire sature en 4K sur 8 Go), et recommence seul un tronçon qui échoue. Sur 2 cœurs, compte environ 5 à 6 s par image.
+- Exporte en qualité Master (4K, H.264, CRF 16, preset slow, profil couleur bt709) avec `bash outils/exporter.sh <Composition> <nom> <seconde_miniature>`. Le script choisit un nom unique sans rien écraser, extrait la miniature `.jpg` au meilleur moment et vérifie la conformité du fichier. Il rend par tronçons de 60 images quasi sans perte, puis encode en `slow` une fois Chrome fermé (les deux ensemble saturent 8 Go en 4K). Un tronçon qui échoue est recommencé ; après trois échecs, relance avec `REPRISE=<dossier affiché>` pour garder ce qui est fait. Mesuré sur 2 cœurs : environ 4,5 s par image pour le rendu et 1,5 s pour l'encodage, soit 1 h pour 20 s de vidéo. Ferme Remotion Studio pendant l'export.
 
 ## Repères techniques du projet
 

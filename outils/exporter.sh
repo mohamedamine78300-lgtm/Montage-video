@@ -7,25 +7,34 @@ comp="${1:?composition}"; nom="${2:?nom}"; vignette="${3:-1}"; shift $(( $# < 3 
 mkdir -p exports
 base="exports/${nom}"; i=2
 while [ -e "$base.mp4" ] || [ -e "$base.jpg" ]; do base="exports/${nom}_v$i"; i=$((i + 1)); done
-# Rendu par tronçons : un manque de mémoire en 4K ne fait reprendre que le tronçon en cours, pas tout l'export.
-d=$(mktemp -d); trap 'rm -rf "$d"' EXIT
+# 1) images rendues par tronçons quasi sans perte ; 2) encodage final « slow » une fois Chrome fermé.
+# Les deux à la fois saturent la mémoire en 4K (x264 slow garde ~50 images en attente).
+# En cas d'échec, les tronçons finis restent sur le disque : relancer avec REPRISE=<dossier affiché>.
+d="${REPRISE:-$(mktemp -d)}"
+trap 'c=$?; if ((c)); then echo "échec ; reprendre avec REPRISE=$d" >&2; else rm -rf "$d"; fi' EXIT
+rm -rf "$d/site"
 npx remotion bundle --out-dir "$d/site" --log=error
 total=$(npx remotion compositions "$d/site" | awk -v c="$comp" '$1 == c { print $4 }')
 [[ "$total" =~ ^[0-9]+$ ]] || { echo "composition introuvable : $comp" >&2; exit 1; }
-pas=100; : > "$d/liste.txt"
+pas=60; : > "$d/liste.txt"
 for ((de = 0; de < total; de += pas)); do
   a=$((de + pas - 1)); ((a < total)) || a=$((total - 1)); t="$d/$(printf %06d "$de").mp4"
+  # nom définitif donné seulement à un tronçon complet : un fichier présent est donc réutilisable
   for essai in 1 2 3; do
+    [ -e "$t" ] && break
     # une seule image 4K à la fois : à deux, Chrome manque de mémoire sous 16 Go
-    npx remotion render "$d/site" "$comp" "$t" --frames="$de-$a" --muted --concurrency=1 --codec=h264 --scale=2 --crf=16 --x264-preset=slow \
-      --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=98 --gl=swangle --log=error "$@" && break
+    npx remotion render "$d/site" "$comp" "$d/encours.mp4" --frames="$de-$a" --muted --concurrency=1 --codec=h264 --scale=2 --crf=5 --x264-preset=ultrafast \
+      --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=98 --gl=swangle --log=error "$@" 2> "$d/erreurs.txt" && mv "$d/encours.mp4" "$t" && break
+    grep -m1 Error "$d/erreurs.txt" | cut -c1-200 >&2 || true
     ((essai < 3)) || { echo "tronçon $de-$a : trois échecs" >&2; exit 1; }
     echo "tronçon $de-$a : nouvel essai"
   done
   echo "file '$t'" >> "$d/liste.txt"; echo "$(date +%T) images $((a + 1))/$total"
 done
 npx remotion render "$d/site" "$comp" "$d/son.wav" --codec=wav --log=error "$@"
-ffmpeg -v error -nostdin -n -f concat -safe 0 -i "$d/liste.txt" -i "$d/son.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart "$base.mp4"
+echo "$(date +%T) encodage final"
+ffmpeg -v error -nostdin -n -f concat -safe 0 -i "$d/liste.txt" -i "$d/son.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+  -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv -c:a aac -b:a 320k -movflags +faststart "$base.mp4"
 [ "$(ffprobe -v error -select_streams v:0 -show_entries stream=nb_frames -of csv=p=0 "$base.mp4")" = "$total" ] || { echo "images manquantes dans $base.mp4" >&2; exit 1; }
 infos=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,color_space,color_transfer,color_primaries -of default=nw=1 "$base.mp4")
 for attendu in codec_name=h264 color_space=bt709 color_transfer=bt709 color_primaries=bt709; do
