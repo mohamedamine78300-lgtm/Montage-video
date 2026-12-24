@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
 # Export Master 4K : 3840x2160 (ou 2160x3840 si la composition est verticale), H.264 CRF 16 preset slow, bt709, nom unique, miniature et contrôle final.
+# HD=1 devant la commande : export 1920x1080 (ou 1080x1920), bien plus rapide.
+# CONCURRENCE=2 : deux images à la fois, à réserver au 1080p.
 # Usage : bash outils/exporter.sh <Composition> <nom> [seconde_miniature] [options remotion...]
 set -euo pipefail
 cd "$(dirname "$0")/.."
 comp="${1:?composition}"; nom="${2:?nom}"; vignette="${3:-1}"; shift $(( $# < 3 ? $# : 3 ))
+if [ "${HD:-0}" = 1 ]; then echelle=1; grand=1920; petit=1080; else echelle=2; grand=3840; petit=2160; fi
 mkdir -p exports
 base="exports/${nom}"; i=2
 while [ -e "$base.mp4" ] || [ -e "$base.jpg" ]; do base="exports/${nom}_v$i"; i=$((i + 1)); done
@@ -23,7 +26,7 @@ for ((de = 0; de < total; de += pas)); do
   for essai in 1 2 3; do
     [ -e "$t" ] && break
     # une seule image 4K à la fois : à deux, Chrome manque de mémoire sous 16 Go
-    npx remotion render "$d/site" "$comp" "$d/encours.mp4" --frames="$de-$a" --muted --concurrency=1 --codec=h264 --scale=2 --crf=5 --x264-preset=ultrafast \
+    npx remotion render "$d/site" "$comp" "$d/encours.mp4" --frames="$de-$a" --muted --concurrency=${CONCURRENCE:-1} --codec=h264 --scale=$echelle --crf=5 --x264-preset=ultrafast \
       --pixel-format=yuv420p --color-space=bt709 --image-format=jpeg --jpeg-quality=98 --gl=swangle --log=error "$@" 2> "$d/erreurs.txt" && mv "$d/encours.mp4" "$t" && break
     grep -m1 Error "$d/erreurs.txt" | cut -c1-200 >&2 || true
     ((essai < 3)) || { echo "tronçon $de-$a : trois échecs" >&2; exit 1; }
@@ -40,7 +43,7 @@ infos=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,wid
 for attendu in codec_name=h264 color_space=bt709 color_transfer=bt709 color_primaries=bt709; do
   grep -qx "$attendu" <<< "$infos" || { echo "export non conforme : $attendu attendu, obtenu :" >&2; echo "$infos" >&2; exit 1; }
 done
-grep -qx "width=3840" <<< "$infos" && grep -qx "height=2160" <<< "$infos" || { grep -qx "width=2160" <<< "$infos" && grep -qx "height=3840" <<< "$infos"; } ||
-  { echo "export non conforme : 4K attendue, obtenu :" >&2; echo "$infos" >&2; exit 1; }
+grep -qx "width=$grand" <<< "$infos" && grep -qx "height=$petit" <<< "$infos" || { grep -qx "width=$petit" <<< "$infos" && grep -qx "height=$grand" <<< "$infos"; } ||
+  { echo "export non conforme : ${grand}x$petit attendu, obtenu :" >&2; echo "$infos" >&2; exit 1; }
 ffmpeg -v error -nostdin -n -ss "$vignette" -i "$base.mp4" -frames:v 1 -q:v 2 "$base.jpg"
 echo "✓ $base.mp4 ($(du -h "$base.mp4" | cut -f1)) et $base.jpg"

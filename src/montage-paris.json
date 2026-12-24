@@ -1,0 +1,290 @@
+[
+  {
+    "id": "louvre",
+    "rush": "copy_98D1",
+    "depart_s": 0.0,
+    "gamma": 1.1,
+    "debut": 0,
+    "fin": 128,
+    "zoom": [
+      1,
+      1.03
+    ],
+    "centre": [
+      0.5,
+      0.6
+    ]
+  },
+  {
+    "id": "regard",
+    "rush": "copy_98D1",
+    "depart_s": 8.2,
+    "gamma": 1.25,
+    "debut": 128,
+    "fin": 173,
+    "zoom": [
+      1.03,
+      1.07
+    ],
+    "centre": [
+      0.46,
+      0.55
+    ]
+  },
+  {
+    "id": "lustre",
+    "rush": "copy_3DFD",
+    "depart_s": 0.1,
+    "gamma": 1.15,
+    "debut": 173,
+    "fin": 187,
+    "zoom": [
+      1.08,
+      1.02
+    ],
+    "centre": [
+      0.55,
+      0.5
+    ]
+  },
+  {
+    "id": "victoire",
+    "rush": "copy_5A6F",
+    "depart_s": 0.4,
+    "gamma": 1.12,
+    "debut": 187,
+    "fin": 200,
+    "zoom": [
+      1.03,
+      1.08
+    ],
+    "centre": [
+      0.52,
+      0.45
+    ]
+  },
+  {
+    "id": "liberte",
+    "rush": "copy_5A6F",
+    "depart_s": 13.6,
+    "gamma": 1.2,
+    "debut": 200,
+    "fin": 214,
+    "zoom": [
+      1.02,
+      1.07
+    ],
+    "centre": [
+      0.45,
+      0.5
+    ]
+  },
+  {
+    "id": "tour_jour",
+    "rush": "copy_98D1",
+    "depart_s": 12.8,
+    "gamma": 1.0,
+    "debut": 214,
+    "fin": 221,
+    "zoom": [
+      1.1,
+      1.13
+    ],
+    "centre": [
+      0.5,
+      0.6
+    ]
+  },
+  {
+    "id": "arc",
+    "rush": "copy_98D1",
+    "depart_s": 13.2,
+    "gamma": 1.1,
+    "debut": 221,
+    "fin": 228,
+    "zoom": [
+      1.02,
+      1.05
+    ],
+    "centre": [
+      0.5,
+      0.55
+    ]
+  },
+  {
+    "id": "danse",
+    "rush": "dji_mimo_20260930",
+    "depart_s": 1.15,
+    "gamma": 1.25,
+    "debut": 228,
+    "fin": 255,
+    "zoom": [
+      1.04,
+      1.08
+    ],
+    "centre": [
+      0.45,
+      0.45
+    ]
+  },
+  {
+    "id": "coupole",
+    "rush": "dji_mimo_20260930",
+    "depart_s": 3.2,
+    "gamma": 1.2,
+    "debut": 255,
+    "fin": 268,
+    "zoom": [
+      1.02,
+      1.07
+    ],
+    "centre": [
+      0.5,
+      0.45
+    ]
+  },
+  {
+    "id": "fresque",
+    "rush": "copy_3DFD",
+    "depart_s": 10.2,
+    "gamma": 1.18,
+    "debut": 268,
+    "fin": 282,
+    "zoom": [
+      1.02,
+      1.07
+    ],
+    "centre": [
+      0.55,
+      0.45
+    ]
+  },
+  {
+    "id": "buste",
+    "rush": "copy_5A6F",
+    "depart_s": 11.2,
+    "gamma": 1.2,
+    "debut": 282,
+    "fin": 296,
+    "zoom": [
+      1.04,
+      1.09
+    ],
+    "centre": [
+      0.7,
+      0.6
+    ]
+  },
+  {
+    "id": "plafond",
+    "rush": "copy_1995",
+    "depart_s": 8.2,
+    "gamma": 1.25,
+    "debut": 296,
+    "fin": 309,
+    "zoom": [
+      1.1,
+      1.04
+    ],
+    "centre": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "id": "panorama",
+    "rush": "dji_mimo_20261014_192212",
+    "depart_s": 4.2,
+    "gamma": 1.1,
+    "debut": 309,
+    "fin": 316,
+    "zoom": [
+      1.02,
+      1.05
+    ],
+    "centre": [
+      0.5,
+      0.4
+    ]
+  },
+  {
+    "id": "rose",
+    "rush": "copy_98D1",
+    "depart_s": 15.45,
+    "gamma": 1.05,
+    "debut": 316,
+    "fin": 323,
+    "zoom": [
+      1.02,
+      1.05
+    ],
+    "centre": [
+      0.5,
+      0.5
+    ]
+  },
+  {
+    "id": "crepuscule",
+    "rush": "dji_mimo_20261014_191920",
+    "depart_s": 6.0,
+    "gamma": 1.15,
+    "debut": 323,
+    "fin": 336,
+    "zoom": [
+      1.05,
+      1.1
+    ],
+    "centre": [
+      0.52,
+      0.4
+    ]
+  },
+  {
+    "id": "escalier",
+    "rush": "copy_98D1",
+    "depart_s": 13.8,
+    "gamma": 1.05,
+    "debut": 336,
+    "fin": 350,
+    "zoom": [
+      1.02,
+      1.08
+    ],
+    "centre": [
+      0.5,
+      0.55
+    ]
+  },
+  {
+    "id": "seine",
+    "rush": "dji_export_20261004",
+    "depart_s": 1.5,
+    "gamma": 1.25,
+    "debut": 350,
+    "fin": 364,
+    "zoom": [
+      1.1,
+      1.13
+    ],
+    "centre": [
+      0.55,
+      0.45
+    ]
+  },
+  {
+    "id": "final",
+    "rush": "temp_video_for_share",
+    "depart_s": 2.4,
+    "gamma": 1.1,
+    "debut": 364,
+    "fin": 408,
+    "zoom": [
+      1.08,
+      1.02
+    ],
+    "centre": [
+      0.47,
+      0.6
+    ]
+  }
+]

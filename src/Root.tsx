@@ -4,6 +4,9 @@ import {DUREE_MONTAGE, Montage} from './Montage';
 import {DUREE_COULEUR, MontageCouleur} from './MontageCouleur';
 import {DUREE_FEUX, MontageFeux} from './MontageFeux';
 import {DUREE_NOUVEL_AN, MontageNouvelAn} from './MontageNouvelAn';
+import {DUREE_PARIS, MontageParis} from './MontageParis';
+import {DUREE_REPLIQUE, FPS_REPLIQUE, MontageReplique} from './MontageReplique';
+import {dureeVariante, MontageVariante} from './MontageVariante';
 import {DUREE_VOYAGE, MontageVoyage} from './MontageVoyage';
 import {Titre, type TitreProps} from './Titre';
 
@@ -35,6 +38,11 @@ const demo: DemoStudioProps = {
 export const Root = () => (
   <>
     <Composition id="DemoStudio" component={DemoStudio} width={1920} height={1080} fps={30} durationInFrames={90} defaultProps={demo} />
+    {(['1', '2', '3', '4'] as const).map((version) => (
+      <Composition key={version} id={`Version${version}`} component={MontageVariante} width={1920} height={1080} fps={30} durationInFrames={dureeVariante(version)} defaultProps={{version, son: true}} />
+    ))}
+    <Composition id="MontageReplique" component={MontageReplique} width={1920} height={1080} fps={FPS_REPLIQUE} durationInFrames={DUREE_REPLIQUE} defaultProps={{son: true}} />
+    <Composition id="MontageParis" component={MontageParis} width={1920} height={1080} fps={30} durationInFrames={DUREE_PARIS} defaultProps={{syllabes: ['PA', 'RIS'], son: true}} />
     <Composition id="MontageFeux" component={MontageFeux} width={1920} height={1080} fps={30} durationInFrames={DUREE_FEUX} defaultProps={{syllabes: ['SYD', 'NEY'], son: true}} />
     <Composition id="MontageNouvelAn" component={MontageNouvelAn} width={1920} height={1080} fps={30} durationInFrames={DUREE_NOUVEL_AN} defaultProps={{syllabes: ['SYD', 'NEY'], son: true}} />
     <Composition

@@ -1,0 +1,1675 @@
+{
+ "1": {
+  "duree": 569,
+  "titre": [
+   {
+    "texte": "SYD",
+    "image": 42
+   },
+   {
+    "texte": "NEY",
+    "image": 68
+   }
+  ],
+  "place": [
+   0.5,
+   0.3
+  ],
+  "large": false,
+  "pellicule": false,
+  "plans": [
+   {
+    "id": "porsche",
+    "depart": 0,
+    "debut": 0,
+    "fin": 42,
+    "coupe": 42,
+    "transition": "brulure",
+    "sortie": "brulure",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "roue",
+    "depart": 0,
+    "debut": 42,
+    "fin": 97,
+    "coupe": 97,
+    "transition": "brulure",
+    "sortie": "flash",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "masque1",
+    "depart": 0,
+    "debut": 97,
+    "fin": 125,
+    "coupe": 125,
+    "transition": "flash",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "id": "reflet",
+    "depart": 27,
+    "debut": 125,
+    "fin": 153,
+    "coupe": 153,
+    "transition": "cut",
+    "sortie": "brulure",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "wheel_mur",
+    "depart": 12,
+    "debut": 153,
+    "fin": 181,
+    "coupe": 181,
+    "transition": "brulure",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "id": "luna_incl",
+    "depart": 0,
+    "debut": 181,
+    "fin": 209,
+    "coupe": 209,
+    "transition": "cut",
+    "sortie": "flash",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "phones",
+    "depart": 0,
+    "debut": 209,
+    "fin": 236,
+    "coupe": 236,
+    "transition": "flash",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "volant_main",
+    "depart": 0,
+    "debut": 236,
+    "fin": 251,
+    "coupe": 251,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "montre",
+    "depart": 3,
+    "debut": 251,
+    "fin": 265,
+    "coupe": 265,
+    "transition": "cut",
+    "sortie": "brulure",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "pont_virage",
+    "depart": 0,
+    "debut": 265,
+    "fin": 292,
+    "coupe": 292,
+    "transition": "brulure",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "id": "fumee",
+    "depart": 0,
+    "debut": 292,
+    "fin": 320,
+    "coupe": 320,
+    "transition": "cut",
+    "sortie": "flash",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "lunettes",
+    "depart": 0,
+    "debut": 320,
+    "fin": 348,
+    "coupe": 348,
+    "transition": "flash",
+    "sortie": "brulure",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "feux",
+    "depart": 18,
+    "debut": 348,
+    "fin": 389,
+    "coupe": 389,
+    "transition": "brulure",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "boutique",
+    "depart": 0,
+    "debut": 389,
+    "fin": 417,
+    "coupe": 417,
+    "transition": "cut",
+    "sortie": "zoom",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "id": "wheel_dos",
+    "depart": 9,
+    "debut": 417,
+    "fin": 444,
+    "coupe": 444,
+    "transition": "zoom",
+    "sortie": "brulure",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "id": "baie_turq",
+    "depart": 0,
+    "debut": 444,
+    "fin": 472,
+    "coupe": 472,
+    "transition": "brulure",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "selfie",
+    "depart": 3,
+    "debut": 472,
+    "fin": 486,
+    "coupe": 486,
+    "transition": "cut",
+    "sortie": "flash",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.35,
+     0.35
+    ]
+   },
+   {
+    "id": "moto_noir",
+    "depart": 9,
+    "debut": 486,
+    "fin": 514,
+    "coupe": 514,
+    "transition": "flash",
+    "sortie": "brulure",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "coucher",
+    "depart": 0,
+    "debut": 514,
+    "fin": 569,
+    "coupe": 569,
+    "transition": "brulure",
+    "sortie": "",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   }
+  ]
+ },
+ "2": {
+  "duree": 500,
+  "titre": [
+   {
+    "texte": "SYD",
+    "image": 42
+   },
+   {
+    "texte": "NEY",
+    "image": 55
+   }
+  ],
+  "place": [
+   0.5,
+   0.22
+  ],
+  "large": false,
+  "pellicule": false,
+  "plans": [
+   {
+    "id": "wheel_face",
+    "depart": 12,
+    "debut": 0,
+    "fin": 29,
+    "coupe": 29,
+    "transition": "zoom",
+    "sortie": "zoom",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "fumee",
+    "depart": 0,
+    "debut": 29,
+    "fin": 42,
+    "coupe": 42,
+    "transition": "zoom",
+    "sortie": "zoom",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "baie",
+    "depart": 0,
+    "debut": 42,
+    "fin": 82,
+    "coupe": 82,
+    "transition": "zoom",
+    "sortie": "zoom",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "masque1",
+    "depart": 6,
+    "debut": 82,
+    "fin": 97,
+    "coupe": 97,
+    "transition": "zoom",
+    "sortie": "whipD",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "id": "wheel_mur",
+    "depart": 15,
+    "debut": 97,
+    "fin": 125,
+    "coupe": 125,
+    "transition": "whipD",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "id": "meute",
+    "depart": 0,
+    "debut": 125,
+    "fin": 132,
+    "coupe": 132,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "meute2",
+    "depart": 0,
+    "debut": 132,
+    "fin": 139,
+    "coupe": 139,
+    "transition": "cut",
+    "sortie": "whipG",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.4,
+     0.5
+    ]
+   },
+   {
+    "id": "moto_noir",
+    "depart": 6,
+    "debut": 139,
+    "fin": 153,
+    "coupe": 153,
+    "transition": "whipG",
+    "sortie": "whipD",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "rouler",
+    "depart": 0,
+    "debut": 153,
+    "fin": 167,
+    "coupe": 167,
+    "transition": "whipD",
+    "sortie": "zoom",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "wheel_dos",
+    "depart": 9,
+    "debut": 167,
+    "fin": 195,
+    "coupe": 195,
+    "transition": "zoom",
+    "sortie": "whipG",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "id": "volant_main",
+    "depart": 0,
+    "debut": 195,
+    "fin": 209,
+    "coupe": 209,
+    "transition": "whipG",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "route_pov",
+    "depart": 0,
+    "debut": 209,
+    "fin": 223,
+    "coupe": 223,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "montre",
+    "depart": 3,
+    "debut": 223,
+    "fin": 230,
+    "coupe": 230,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "casquette",
+    "depart": 0,
+    "debut": 230,
+    "fin": 236,
+    "coupe": 236,
+    "transition": "cut",
+    "sortie": "whipD",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "rue",
+    "depart": 3,
+    "debut": 236,
+    "fin": 251,
+    "coupe": 251,
+    "transition": "whipD",
+    "sortie": "zoom",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "wheel_mur2",
+    "depart": 0,
+    "debut": 251,
+    "fin": 279,
+    "coupe": 279,
+    "transition": "zoom",
+    "sortie": "whipG",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "masque2",
+    "depart": 0,
+    "debut": 279,
+    "fin": 292,
+    "coupe": 292,
+    "transition": "whipG",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "id": "passe_rouge",
+    "depart": 6,
+    "debut": 292,
+    "fin": 306,
+    "coupe": 306,
+    "transition": "cut",
+    "sortie": "whipD",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "ville_pan",
+    "depart": 0,
+    "debut": 306,
+    "fin": 320,
+    "coupe": 320,
+    "transition": "whipD",
+    "sortie": "whipG",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "porsche",
+    "depart": 21,
+    "debut": 320,
+    "fin": 334,
+    "coupe": 334,
+    "transition": "whipG",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "canette",
+    "depart": 0,
+    "debut": 334,
+    "fin": 341,
+    "coupe": 341,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "phones",
+    "depart": 6,
+    "debut": 341,
+    "fin": 348,
+    "coupe": 348,
+    "transition": "cut",
+    "sortie": "zoom",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "pont_virage",
+    "depart": 15,
+    "debut": 348,
+    "fin": 362,
+    "coupe": 362,
+    "transition": "zoom",
+    "sortie": "zoom",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "id": "lunettes",
+    "depart": 0,
+    "debut": 362,
+    "fin": 376,
+    "coupe": 376,
+    "transition": "zoom",
+    "sortie": "whipG",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "rue_ville",
+    "depart": 0,
+    "debut": 376,
+    "fin": 389,
+    "coupe": 389,
+    "transition": "whipG",
+    "sortie": "whipD",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "pont_mer",
+    "depart": 0,
+    "debut": 389,
+    "fin": 403,
+    "coupe": 403,
+    "transition": "whipD",
+    "sortie": "zoom",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "roue",
+    "depart": 0,
+    "debut": 403,
+    "fin": 417,
+    "coupe": 417,
+    "transition": "zoom",
+    "sortie": "whipG",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "luna_incl",
+    "depart": 0,
+    "debut": 417,
+    "fin": 430,
+    "coupe": 430,
+    "transition": "whipG",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "selfie",
+    "depart": 3,
+    "debut": 430,
+    "fin": 444,
+    "coupe": 444,
+    "transition": "cut",
+    "sortie": "zoom",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.35,
+     0.35
+    ]
+   },
+   {
+    "id": "feux",
+    "depart": 24,
+    "debut": 444,
+    "fin": 500,
+    "coupe": 500,
+    "transition": "zoom",
+    "sortie": "",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   }
+  ]
+ },
+ "3": {
+  "duree": 638,
+  "titre": [],
+  "place": [
+   0.5,
+   0.5
+  ],
+  "large": true,
+  "pellicule": false,
+  "plans": [
+   {
+    "id": "pont_virage",
+    "depart": 0,
+    "debut": 0,
+    "fin": 65,
+    "coupe": 55,
+    "transition": "cut",
+    "sortie": "fondu",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.5
+    ]
+   },
+   {
+    "id": "baie_turq",
+    "depart": 0,
+    "debut": 55,
+    "fin": 122,
+    "coupe": 112,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "route_pov",
+    "depart": 0,
+    "debut": 112,
+    "fin": 177,
+    "coupe": 167,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "reflet",
+    "depart": 0,
+    "debut": 167,
+    "fin": 233,
+    "coupe": 223,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "prairie",
+    "depart": 0,
+    "debut": 223,
+    "fin": 265,
+    "coupe": 265,
+    "transition": "fondu",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "wheel_mur2",
+    "depart": 6,
+    "debut": 265,
+    "fin": 306,
+    "coupe": 306,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "wheel_dos",
+    "depart": 0,
+    "debut": 306,
+    "fin": 358,
+    "coupe": 348,
+    "transition": "cut",
+    "sortie": "fondu",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "id": "buisson",
+    "depart": 0,
+    "debut": 348,
+    "fin": 399,
+    "coupe": 389,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "coucher",
+    "depart": 0,
+    "debut": 389,
+    "fin": 468,
+    "coupe": 458,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "roue",
+    "depart": 0,
+    "debut": 458,
+    "fin": 524,
+    "coupe": 514,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "luna_incl",
+    "depart": 0,
+    "debut": 514,
+    "fin": 579,
+    "coupe": 569,
+    "transition": "fondu",
+    "sortie": "fondu",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "feux",
+    "depart": 9,
+    "debut": 569,
+    "fin": 638,
+    "coupe": 638,
+    "transition": "fondu",
+    "sortie": "",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   }
+  ]
+ },
+ "4": {
+  "duree": 583,
+  "titre": [
+   {
+    "texte": "SYD",
+    "image": 42
+   },
+   {
+    "texte": "NEY",
+    "image": 68
+   }
+  ],
+  "place": [
+   0.5,
+   0.3
+  ],
+  "large": false,
+  "pellicule": true,
+  "plans": [
+   {
+    "id": "masque2",
+    "depart": 0,
+    "debut": 0,
+    "fin": 42,
+    "coupe": 42,
+    "transition": "film",
+    "sortie": "film",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.45
+    ]
+   },
+   {
+    "id": "baie_turq",
+    "depart": 0,
+    "debut": 42,
+    "fin": 97,
+    "coupe": 97,
+    "transition": "film",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "canette",
+    "depart": 9,
+    "debut": 97,
+    "fin": 101,
+    "coupe": 101,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "volant_main",
+    "depart": 0,
+    "debut": 101,
+    "fin": 104,
+    "coupe": 104,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "montre",
+    "depart": 6,
+    "debut": 104,
+    "fin": 108,
+    "coupe": 108,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "rouler",
+    "depart": 0,
+    "debut": 108,
+    "fin": 112,
+    "coupe": 112,
+    "transition": "cut",
+    "sortie": "flash",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "selfie",
+    "depart": 2,
+    "debut": 112,
+    "fin": 125,
+    "coupe": 125,
+    "transition": "flash",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.35,
+     0.35
+    ]
+   },
+   {
+    "id": "casque",
+    "depart": 0,
+    "debut": 125,
+    "fin": 153,
+    "coupe": 153,
+    "transition": "cut",
+    "sortie": "film",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.55,
+     0.4
+    ]
+   },
+   {
+    "id": "phones",
+    "depart": 0,
+    "debut": 153,
+    "fin": 181,
+    "coupe": 181,
+    "transition": "film",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "meute",
+    "depart": 0,
+    "debut": 181,
+    "fin": 185,
+    "coupe": 185,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "passe_rouge",
+    "depart": 9,
+    "debut": 185,
+    "fin": 188,
+    "coupe": 188,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.6,
+     0.5
+    ]
+   },
+   {
+    "id": "rue",
+    "depart": 6,
+    "debut": 188,
+    "fin": 192,
+    "coupe": 192,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "lunettes",
+    "depart": 0,
+    "debut": 192,
+    "fin": 195,
+    "coupe": 195,
+    "transition": "cut",
+    "sortie": "film",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "wheel_face",
+    "depart": 0,
+    "debut": 195,
+    "fin": 236,
+    "coupe": 236,
+    "transition": "film",
+    "sortie": "brulure",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "porsche",
+    "depart": 12,
+    "debut": 236,
+    "fin": 265,
+    "coupe": 265,
+    "transition": "brulure",
+    "sortie": "film",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "boutique",
+    "depart": 0,
+    "debut": 265,
+    "fin": 306,
+    "coupe": 306,
+    "transition": "film",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "id": "moto_noir",
+    "depart": 18,
+    "debut": 306,
+    "fin": 309,
+    "coupe": 309,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.4
+    ]
+   },
+   {
+    "id": "fumee",
+    "depart": 12,
+    "debut": 309,
+    "fin": 313,
+    "coupe": 313,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "rue_ville",
+    "depart": 0,
+    "debut": 313,
+    "fin": 316,
+    "coupe": 316,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.6
+    ]
+   },
+   {
+    "id": "meute2",
+    "depart": 0,
+    "debut": 316,
+    "fin": 320,
+    "coupe": 320,
+    "transition": "cut",
+    "sortie": "film",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.4,
+     0.5
+    ]
+   },
+   {
+    "id": "reflet",
+    "depart": 27,
+    "debut": 320,
+    "fin": 348,
+    "coupe": 348,
+    "transition": "film",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "volant_main",
+    "depart": 36,
+    "debut": 348,
+    "fin": 376,
+    "coupe": 376,
+    "transition": "cut",
+    "sortie": "flash",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   },
+   {
+    "id": "pont_mer",
+    "depart": 0,
+    "debut": 376,
+    "fin": 389,
+    "coupe": 389,
+    "transition": "flash",
+    "sortie": "film",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "rire",
+    "depart": 0,
+    "debut": 389,
+    "fin": 417,
+    "coupe": 417,
+    "transition": "film",
+    "sortie": "brulure",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.4,
+     0.35
+    ]
+   },
+   {
+    "id": "wheel_dos",
+    "depart": 6,
+    "debut": 417,
+    "fin": 458,
+    "coupe": 458,
+    "transition": "brulure",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.55,
+     0.45
+    ]
+   },
+   {
+    "id": "opera",
+    "depart": 0,
+    "debut": 458,
+    "fin": 462,
+    "coupe": 462,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "luna_face",
+    "depart": 0,
+    "debut": 462,
+    "fin": 465,
+    "coupe": 465,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "feux_rose",
+    "depart": 0,
+    "debut": 465,
+    "fin": 469,
+    "coupe": 469,
+    "transition": "cut",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "luna_incl",
+    "depart": 30,
+    "debut": 469,
+    "fin": 472,
+    "coupe": 472,
+    "transition": "cut",
+    "sortie": "film",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "masque1",
+    "depart": 9,
+    "debut": 472,
+    "fin": 500,
+    "coupe": 500,
+    "transition": "film",
+    "sortie": "cut",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.45,
+     0.4
+    ]
+   },
+   {
+    "id": "luna_drone",
+    "depart": 0,
+    "debut": 500,
+    "fin": 514,
+    "coupe": 514,
+    "transition": "cut",
+    "sortie": "film",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.6,
+     0.6
+    ]
+   },
+   {
+    "id": "roue",
+    "depart": 0,
+    "debut": 514,
+    "fin": 528,
+    "coupe": 528,
+    "transition": "film",
+    "sortie": "brulure",
+    "zoom": [
+     1.02,
+     1.07
+    ],
+    "centre": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "id": "feux",
+    "depart": 9,
+    "debut": 528,
+    "fin": 583,
+    "coupe": 583,
+    "transition": "brulure",
+    "sortie": "",
+    "zoom": [
+     1.07,
+     1.02
+    ],
+    "centre": [
+     0.45,
+     0.5
+    ]
+   }
+  ]
+ }
+}
